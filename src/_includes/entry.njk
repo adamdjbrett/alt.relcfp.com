@@ -1,0 +1,8 @@
+{% from "meta.njk" import metaBlock with context %}
+{% macro entry(post, level=2) %}
+<article>
+  <h{{ level }}>{% hashes level %}<a href="{{ post.url }}">{{ post.data.title | asciiPunct }}</a></h{{ level }}>
+  {{ metaBlock({ displayDate: (post.data.displayDate or (post.data.date | dateDisplay)), collection: post.data.collection, words: (post.data.words or (post.templateContent | wordCount)), tags: post.data.tags }) }}
+  <p>{{ post.data.summary | summary250 }}</p>
+</article>
+{% endmacro %}

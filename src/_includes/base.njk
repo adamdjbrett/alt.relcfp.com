@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title %}{{ title | asciiPunct }} | {% endif %}{{ site.name }}</title>
+<meta name="description" content="{{ (summary or site.intro) | asciiPunct }}">
+<link rel="alternate" type="application/atom+xml" title="Feed" href="/feed.xml">
+{% if canonical %}<link rel="canonical" href="{{ canonical }}">{% endif %}
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:type" content="{% if canonical %}article{% else %}website{% endif %}">
+<meta property="og:title" content="{{ (title or site.name) | asciiPunct }}">
+<meta property="og:description" content="{{ (summary or site.intro) | asciiPunct }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+{% if site.ogImage %}
+<meta property="og:image" content="{{ site.url }}{{ site.ogImage }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ site.url }}{{ site.ogImage }}">
+{% endif %}
+<meta name="twitter:title" content="{{ (title or site.name) | asciiPunct }}">
+<meta name="twitter:description" content="{{ (summary or site.intro) | asciiPunct }}">
+<!-- The site's entire CSS: -->
+<style>
+:root { color-scheme: light dark }
+html  { font: 1rem/1.5 monospace }
+body  { max-width: 80ch; margin: 0 auto;
+        padding: 1rem 1ch; overflow-wrap: break-word }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; margin: 1.5em 0 .5em }
+header, footer         { text-align: center }
+code, pre, kbd, samp { font: inherit }
+pre, code { background: rgba(127,127,127,.15) }
+pre       { overflow-x: auto; padding: .75em 1ch }
+code      { padding: .1em .3ch }
+pre code  { background: none; padding: 0 }
+ul        { padding-left: 3ch; list-style: disc; list-style: "- " }
+blockquote { margin: 1em 0 1em 2ch }
+blockquote > p::before { content: "> " }
+table   { border-collapse: collapse }
+th, td  { border: 1px solid; padding: 0 1ch; text-align: left }
+.scroll { overflow-x: auto }
+nav ul  { display: inline; margin: 0; padding: 0; list-style: none }
+nav li  { display: inline }
+.rule   { overflow: hidden; white-space: nowrap; margin: 1rem 0 }
+.skip:not(:focus) { position: absolute; left: -9999px }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <p><a href="/">{{ site.name }}</a></p>
+  {% if site.nav.length %}
+  <nav aria-label="Main">
+    <ul role="list">
+      {%- for item in site.nav %}
+      <li>{% if loop.first %}<span aria-hidden="true">[ </span>{% endif %}<a href="{{ item.href }}"{% if page.url == item.href %} aria-current="page"{% endif %}>{{ item.label }}</a><span aria-hidden="true">{% if not loop.last %} / {% else %} ]{% endif %}</span></li>
+      {%- endfor %}
+    </ul>
+  </nav>
+  {% endif %}
+</header>
+<div class="rule" aria-hidden="true">{% rule site.ruleChar %}</div>
+<main id="main">
+  {{ content | safe }}
+</main>
+<div class="rule" aria-hidden="true">{% rule site.ruleChar %}</div>
+<footer>
+  <p>(c) {{ site.year }} {{ site.copyrightName }}{% if site.license %} - {{ site.license }}{% endif %}{% if site.originUrl %} | <a href="{{ site.originUrl }}">{{ site.originLabel }}</a>{% endif %}{% if site.sourceUrl %} | <a href="{{ site.sourceUrl }}">{{ site.sourceLabel }}</a>{% endif %} | <a href="/feed.xml">feed</a></p>
+</footer>
+</body>
+</html>

@@ -155,3 +155,14 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Eleventy output
+_site/
+
+# Posts are copied from the relcfp repo at build time (scripts/sync-posts.js)
+src/posts/*.md
+
+# The relcfp checkout the deploy workflow makes
+/relcfp/
+
+.DS_Store

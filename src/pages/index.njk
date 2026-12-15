@@ -1,0 +1,15 @@
+---
+layout: base.njk
+permalink: /
+eleventyExcludeFromCollections: true
+---
+{% from "entry.njk" import entry with context %}
+<h1>{% hashes 1 %}LATEST POSTS</h1>
+
+<p>{{ site.intro }}</p>
+
+{% for post in collections.posts | head(site.postsOnHomePage) %}
+{{ entry(post, 2) }}
+{% endfor %}
+
+<p><a href="/archive/">See the full archive -></a></p>

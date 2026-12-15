@@ -1,0 +1,7 @@
+{% macro metaBlock(data, original) %}
+<p>
+  <time datetime="{{ data.displayDate }}">{{ data.displayDate }}</time>{% if data.collection %} | {{ data.collection }}{% endif %} | {{ data.words | wordsFmt(site.locale) }}<br>
+  TAGS: {{ data.tags | join(", ") | asciiPunct }}{% if original %}<br>
+  original: <a href="{{ original }}">{{ original }}</a>{% endif %}
+</p>
+{% endmacro %}

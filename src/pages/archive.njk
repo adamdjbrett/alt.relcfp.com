@@ -1,0 +1,22 @@
+---
+layout: base.njk
+title: Archive
+summary: Every post, newest first.
+permalink: /archive/{% if pagination.pageNumber > 0 %}{{ pagination.pageNumber + 1 }}/{% endif %}
+eleventyExcludeFromCollections: true
+pagination:
+  data: collections.posts
+  # Posts per archive page
+  size: 20
+  alias: postsPage
+---
+{% from "entry.njk" import entry with context %}
+<h1>{% hashes 1 %}ARCHIVE</h1>
+
+{% for post in postsPage %}
+{{ entry(post, 2) }}
+{% endfor %}
+
+<p>
+  {% if pagination.href.previous %}<a href="{{ pagination.href.previous }}">&lt;- Newer</a> | {% endif %}Page {{ pagination.pageNumber + 1 }} of {{ pagination.pages | length }}{% if pagination.href.next %} | <a href="{{ pagination.href.next }}">Older -&gt;</a>{% endif %}
+</p>

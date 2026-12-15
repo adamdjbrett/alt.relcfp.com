@@ -1,0 +1,8 @@
+---
+layout: base.njk
+---
+{% from "meta.njk" import metaBlock with context %}
+<h1>{% hashes 1 %}{{ title | asciiPunct }}</h1>
+{{ metaBlock({ displayDate: (displayDate or (date | dateDisplay)), collection: collection, words: (words or (content | wordCount)), tags: tags }, canonical) }}
+<div class="rule" aria-hidden="true">{% rule site.ruleChar %}</div>
+{{ content | safe }}
