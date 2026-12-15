@@ -1,3 +1,4 @@
+[![Deploy to GitHub Pages](https://github.com/adamdjbrett/alt.relcfp.com/actions/workflows/pages.yml/badge.svg)](https://github.com/adamdjbrett/alt.relcfp.com/actions/workflows/pages.yml)
 # alt.relcfp.com
 
 A plain-text mirror of [relcfp.com](https://relcfp.com): the same calls
