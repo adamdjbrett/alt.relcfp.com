@@ -160,7 +160,7 @@ vite.config.ts.timestamp-*
 _site/
 
 # Posts are copied from the relcfp repo at build time (scripts/sync-posts.js)
-src/posts/*.md
+src/_posts/*.md
 
 # The relcfp checkout the deploy workflow makes
 /relcfp/

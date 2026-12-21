@@ -29,7 +29,9 @@ jobs:
         with:
           repository: adamdjbrett/relcfp
           path: relcfp
-          sparse-checkout: _posts
+          sparse-checkout: |
+            src/_posts
+            _posts
       - uses: actions/setup-node@v7
         with:
           node-version: 24

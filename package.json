@@ -6,15 +6,21 @@
   "private": true,
   "type": "commonjs",
   "scripts": {
-    "sync": "node scripts/sync-posts.js",
-    "build": "npm run sync && eleventy",
-    "dev": "npm run sync && eleventy --serve --port=8080"
+    "dev": "npm run sync && eleventy --serve --port=8080",
+    "start": "npm run dev",
+    "build": "npm run sync && eleventy --quiet",
+    "test": "node --test tests/*.test.cjs",
+    "sync": "node scripts/sync-posts.js"
   },
   "dependencies": {
-    "@11ty/eleventy": "^3.1.2",
+    "@11ty/eleventy": "3.1.8",
     "@11ty/eleventy-plugin-rss": "^2.0.4",
+    "@awesome.me/buildawesome": "4.0.0-alpha.13",
     "gray-matter": "4.0.3",
     "markdown-it": "^14.1.0",
     "markdown-it-anchor": "^9.2.0"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }

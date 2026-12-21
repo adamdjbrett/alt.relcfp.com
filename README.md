@@ -12,8 +12,8 @@ theme by brennankbrown.
 ## How it works
 
 The posts live in the [relcfp](https://github.com/adamdjbrett/relcfp)
-repository, not here. `scripts/sync-posts.js` copies `_posts/*.md` from a
-relcfp checkout into `src/posts/` (gitignored) and, for each post:
+repository, not here. `scripts/sync-posts.js` copies `src/_posts/*.md` (or the legacy `_posts/*.md`) from a
+relcfp checkout into `src/_posts/` (gitignored) and, for each post:
 
 - gives it the URL it has on relcfp.com (Jekyll's `pretty` permalink:
   `/:categories/:year/:month/:day/:title/`), and fails if two posts would
@@ -22,29 +22,33 @@ relcfp checkout into `src/posts/` (gitignored) and, for each post:
 - turns the little Liquid and raw HTML the posts use into Markdown
 - points `/assets/...` links at relcfp.com, where the flyers and PDFs are
 
-## Run it
+## Development
 
 ```
-npm install
+npm ci
+npm run build   # writes `_site/`
+npm test
 npm run dev     # http://localhost:8080, live reload
-npm run build   # writes _site/
 ```
 
-Both commands sync the posts first. The sync reads `../relcfp` by
-default; set `RELCFP_DIR` to use a checkout somewhere else.
+Use Node.js 24. The build and development server sync the posts first. Use `npm start` as an alias for `npm run dev`. The sync reads `../relcfp` by
+default. Set `RELCFP_DIR` to use a checkout somewhere else.
 
 ## Deploy
 
 `.github/workflows/pages.yml` builds the site and publishes it to GitHub
-Pages on every push to `main`, once a day (so new RELCFP posts appear),
+Pages on every push to `main`, twice a day (so new RELCFP posts appear),
 and on demand. In the repository's Pages settings the source is "GitHub
 Actions" and the custom domain is `alt.relcfp.com`.
 
-## Settings
+## Repository layout
 
-Site name, URL, intro, navigation and footer are in `theme.config.js`.
-Templates are in `src/_includes/`, pages in `src/pages/`, filters and
-Markdown rules in `config/`.
+Site name, URL, intro, navigation and footer are in `src/_data/site.js`.
+The Eleventy entry point is `eleventy.config.mjs`. Nunjucks layouts live in
+`src/_layouts/` and shared partials live in `src/_includes/`. Public pages
+are in `src/pages/` and the Atom template is in `src/pages/feed/`. Icons
+live in `src/assets/`. The sync script, filters and Markdown rules are in
+`scripts/`. Output tests are in `tests/`.
 
 ## License
 

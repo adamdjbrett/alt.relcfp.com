@@ -1,19 +1,22 @@
 "use strict";
 
-// Copies RELCFP's Jekyll posts into src/posts/ as plain Markdown that this
+// Copies RELCFP's posts into src/_posts/ as plain Markdown that this
 // theme can build. The posts stay in the relcfp repo; the copies are
 // gitignored. Each copy keeps the URL it has on relcfp.com.
 //
-//   node scripts/sync-posts.js            reads ../relcfp/_posts
+//   node scripts/sync-posts.js            reads ../relcfp/src/_posts or the legacy ../relcfp/_posts
 //   RELCFP_DIR=path node scripts/sync-posts.js
 
 const fs = require("fs");
 const path = require("path");
 const matter = require("gray-matter");
-const { originUrl } = require("../theme.config.js");
+const { originUrl } = require("../src/_data/site.js");
 
-const source = path.join(process.env.RELCFP_DIR || path.join(__dirname, "..", "..", "relcfp"), "_posts");
-const target = path.join(__dirname, "..", "src", "posts");
+const root = process.env.RELCFP_DIR || path.join(__dirname, "..", "..", "relcfp");
+const source = fs.existsSync(path.join(root, "src", "_posts"))
+  ? path.join(root, "src", "_posts")
+  : path.join(root, "_posts");
+const target = path.join(__dirname, "..", "src", "_posts");
 
 const list = (value) => (Array.isArray(value) ? value : value ? String(value).split(/\s+/) : []).map(String);
 
