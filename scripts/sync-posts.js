@@ -71,6 +71,8 @@ const seen = new Map();
 for (const file of fs.readdirSync(source).filter((f) => /^\d{4}-\d{2}-\d{2}-.+\.md$/.test(f)).sort()) {
   const raw = fs.readFileSync(path.join(source, file), "utf8");
   const { data, content, matter: rawFrontMatter } = matter(raw);
+  // Scheduled posts stay hidden until their date, as on relcfp.com.
+  if (new Date(data.date || file.slice(0, 10)) > new Date()) continue;
   const { date, url } = permalink(file, rawFrontMatter, data);
   if (seen.has(url)) throw new Error(`${file} and ${seen.get(url)} both map to ${url}`);
   seen.set(url, file);
