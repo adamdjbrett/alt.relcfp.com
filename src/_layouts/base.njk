@@ -8,9 +8,14 @@
 <meta name="description" content="{{ (summary or site.intro) | asciiPunct }}">
 <link rel="alternate" type="application/atom+xml" title="Feed" href="/feed.xml">
 {% if canonical %}<link rel="canonical" href="{{ canonical }}">{% endif %}
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/assets/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="/assets/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/favicon.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="mask-icon" href="/assets/safari-pinned-tab.svg" color="#dd2e44">
+<link rel="manifest" href="/assets/site.webmanifest">
 <meta property="og:site_name" content="{{ site.name }}">
 <meta property="og:type" content="{% if canonical %}article{% else %}website{% endif %}">
 <meta property="og:title" content="{{ (title or site.name) | asciiPunct }}">

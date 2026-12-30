@@ -14,8 +14,11 @@ export default function (config) {
   config.setUseGitIgnore(false);
 
   config.addPassthroughCopy('src/assets');
-  // Browsers auto-request /favicon.ico regardless of <link> tags.
-  config.addPassthroughCopy({ 'src/assets/favicon.ico': 'favicon.ico' });
+  // Browsers also look for these icons at the site root.
+  config.addPassthroughCopy({
+    'src/assets/favicon.ico': 'favicon.ico',
+    'src/assets/apple-touch-icon.png': 'apple-touch-icon.png',
+  });
   if (site.ogImage) {
     config.addPassthroughCopy(`src${site.ogImage}`);
   }

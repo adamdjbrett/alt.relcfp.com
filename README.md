@@ -54,3 +54,9 @@ live in `src/assets/`. The sync script, filters and Markdown rules are in
 
 [AGPL-3.0-or-later](LICENSE), the theme's license. The calls for papers
 themselves come from the relcfp repository.
+
+The 📕 favicon uses [Twemoji's closed book](https://github.com/twitter/twemoji/blob/v14.0.2/assets/svg/1f4d5.svg)
+by Twitter and other contributors, licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The PNG and ICO
+versions are resized copies, with padding on the Apple and maskable icons.
+The Safari pinned tab uses a simplified monochrome version.
